@@ -1,0 +1,132 @@
+<div class="min-vh-100 bg-body-tertiary d-flex flex-column">
+  <!-- Top Navigation Header -->
+  <header class="navbar navbar-dark bg-primary px-4 shadow-sm justify-content-between">
+    <span class="navbar-brand mb-0 h1 fw-bold">Issue Tracking System</span>
+    <div class="btn-group" role="group">
+      <button type="button" class="btn btn-outline-light" routerLink="/login">Login</button>
+      <button type="button" class="btn btn-light fw-semibold" routerLink="/signup">Sign Up</button>
+    </div>
+  </header>
+
+  <!-- Polished Signup Card Form -->
+  <main class="container d-flex flex-grow-1 justify-content-center align-items-center py-5">
+    <div class="card shadow border-5 rounded-4 p-4 p-md-5" style="max-width: 520px; width: 100%; background-color: #b89dc0;">
+      <div class="card-body p-0">
+        <!-- Header Text -->
+        <div class="text-center mb-4">
+          <span class="text-primary fw-semibold text-uppercase tracking-wider small d-block mb-1">Get Started</span>
+          <h2 class="fw-bold text-dark mb-2">Sign Up</h2>
+          <p class="text-secondary small mb-0">Join to collaborate and track project issues seamlessly.</p>
+        </div>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSignup()" novalidate>
+          <!-- Name Field -->
+          <div class="mb-3">
+            <label for="name" class="form-label fw-semibold text-secondary small">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="e.g. John Doe"
+              class="form-control form-control-lg fs-6 py-2 px-3 rounded-3"
+              [class.is-invalid]="name?.invalid && (name?.dirty || name?.touched)"
+            />
+            <div class="invalid-feedback" *ngIf="name?.invalid && (name?.dirty || name?.touched)">
+              <span *ngIf="name?.errors?.['required']">Full name is required.</span>
+              <span *ngIf="name?.errors?.['pattern']">Name can only contain letters and spaces.</span>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold text-secondary small">Email address</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="name@example.com"
+              class="form-control form-control-lg fs-6 py-2 px-3 rounded-3"
+              [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)"
+            />
+            <div class="invalid-feedback" *ngIf="email?.invalid && (email?.dirty || email?.touched)">
+              <span *ngIf="email?.errors?.['required']">Email is required.</span>
+              <span *ngIf="email?.errors?.['email']">Please enter a valid email format.</span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold text-secondary small">Password</label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              placeholder="At least 6 characters"
+              class="form-control form-control-lg fs-6 py-2 px-3 rounded-3"
+              [class.is-invalid]="password?.invalid && (password?.dirty || password?.touched)"
+            />
+            <div class="invalid-feedback" *ngIf="password?.invalid && (password?.dirty || password?.touched)">
+              <span *ngIf="password?.errors?.['required']">Password is required.</span>
+              <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters.</span>
+            </div>
+          </div>
+
+          <!-- Profile Image URL -->
+          <div class="mb-3">
+            <label for="profileImage" class="form-label fw-semibold text-secondary small">Profile Image URL</label>
+            <input
+              type="url"
+              id="profileImage"
+              formControlName="profileImage"
+              placeholder="https://example.com/avatar.png"
+              class="form-control form-control-lg fs-6 py-2 px-3 rounded-3"
+              [class.is-invalid]="profileImage?.invalid && (profileImage?.dirty || profileImage?.touched)"
+            />
+            <div class="invalid-feedback" *ngIf="profileImage?.invalid && (profileImage?.dirty || profileImage?.touched)">
+              <span *ngIf="profileImage?.errors?.['required']">Profile image URL is mandatory.</span>
+              <span *ngIf="profileImage?.errors?.['invalidImageUrl']">Must be a valid image URL (.png, .jpg, .jpeg, etc.).</span>
+            </div>
+          </div>
+
+          <!-- Role Selection Dropdown -->
+          <div class="mb-4">
+            <label for="role" class="form-label fw-semibold text-secondary small">Select Role</label>
+            <select
+              id="role"
+              formControlName="role"
+              class="form-select form-select-lg fs-6 py-2 px-3 rounded-3"
+              [class.is-invalid]="role?.invalid && (role?.dirty || role?.touched)"
+            >
+              <option value="" disabled selected>Choose your role...</option>
+              <option value="Project Owner">Project Owner</option>
+              <option value="Assignee">Assignee</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="role?.invalid && (role?.dirty || role?.touched)">
+              <span *ngIf="role?.errors?.['required']">Please select a role.</span>
+            </div>
+          </div>
+
+          <!-- Server Error Alert -->
+          <div class="alert alert-danger py-2 mb-3" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Blue Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary w-100 fw-bold py-2 shadow-sm rounded-3"
+            [disabled]="signupForm.invalid || loading"
+          >
+            {{ loading ? 'Creating account...' : 'Sign Up' }}
+          </button>
+
+          <!-- Navigation to Login -->
+          <div class="text-center mt-4 small text-muted">
+            Already have an account? 
+            <a routerLink="/login" class="text-primary text-decoration-none fw-semibold">Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
